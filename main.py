@@ -7,8 +7,8 @@ app = FastAPI()
 
 conn = psycopg2.connect(
     dbname="myapp",
-    user="myuser",
-    password="mypassword",
+    user="pich",
+    password="123",
     host="127.0.0.1"
 )
 
@@ -37,3 +37,4 @@ def login(user: User):
     if not row or not bcrypt.verify(user.password, row[0]):
         raise HTTPException(401, "Invalid credentials")
     return {"status": "ok"}
+
